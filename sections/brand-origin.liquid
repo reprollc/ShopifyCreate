@@ -1,0 +1,119 @@
+{%- comment -%}
+  ブランド名の由来（RELU = RE + LU）を紹介するセクションです。
+  RE と LU の説明は、ブロック「文字の意味」で編集できます。
+{%- endcomment -%}
+<section
+  class="brand-origin"
+  style="--origin-bg: {{ section.settings.background }}; --origin-text: {{ section.settings.text_color }}; --origin-accent: {{ section.settings.accent_color }};"
+>
+  <div class="page-width">
+    <div class="brand-origin__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="brand-origin__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.word != blank -%}
+        <h2 class="brand-origin__word">{{ section.settings.word | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.formula != blank -%}
+        <p class="brand-origin__formula">{{ section.settings.formula | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="brand-origin__parts">
+        {%- for block in section.blocks -%}
+          <div class="brand-origin__part" {{ block.shopify_attributes }}>
+            <p class="brand-origin__letters">{{ block.settings.letters | escape }}</p>
+            <div class="brand-origin__part-body">
+              {%- if block.settings.words != blank -%}
+                <p class="brand-origin__words">{{ block.settings.words | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.meaning != blank -%}
+                <p class="brand-origin__meaning">{{ block.settings.meaning | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.related != blank -%}
+                <p class="brand-origin__related">{{ block.settings.related | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p class="brand-origin__text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="brand-origin__statement">
+      {%- if section.settings.heading != blank -%}
+        <h3 class="brand-origin__heading">{{ section.settings.heading | escape }}</h3>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <div class="brand-origin__body rte">{{ section.settings.body }}</div>
+      {%- endif -%}
+      {%- if section.settings.tagline != blank -%}
+        <p class="brand-origin__tagline">{{ section.settings.tagline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a href="{{ section.settings.button_link }}" class="link-arrow brand-origin__link">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ブランド名の由来",
+  "class": "section-brand-origin",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "THE NAME" },
+    { "type": "text", "id": "word", "label": "ブランド名", "default": "RELU" },
+    { "type": "text", "id": "formula", "label": "名前の成り立ち", "default": "RE + LU" },
+    { "type": "text", "id": "heading", "label": "メッセージの見出し", "default": "輝きを、人から人へ。" },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "メッセージの本文",
+      "default": "<p>大切にされてきたブランド品の価値と歴史を受け継ぎ、もう一度輝かせて、次の持ち主へ。</p><p>RELU ARCHIVE は、一着ごとの物語を、新しい物語へつなぐアーカイブです。</p>"
+    },
+    { "type": "text", "id": "tagline", "label": "ブランドコンセプト（英語）", "default": "Reborn Luxury for the Next Owner" },
+    { "type": "text", "id": "button_label", "label": "リンクのラベル" },
+    { "type": "url", "id": "button_link", "label": "リンク" },
+    { "type": "header", "content": "色" },
+    { "type": "color", "id": "background", "label": "背景色", "default": "#F4F1EA" },
+    { "type": "color", "id": "text_color", "label": "文字色", "default": "#1A1A1A" },
+    { "type": "color", "id": "accent_color", "label": "アクセント色", "default": "#8A3B22" }
+  ],
+  "blocks": [
+    {
+      "type": "part",
+      "name": "文字の意味",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "letters", "label": "文字", "default": "RE" },
+        { "type": "text", "id": "words", "label": "元になった言葉", "default": "Relay / Reborn" },
+        { "type": "text", "id": "meaning", "label": "意味", "default": "受け継ぐ・生まれ変わる" },
+        { "type": "text", "id": "related", "label": "関連する言葉", "default": "Reuse · Revival · Revalue" },
+        { "type": "textarea", "id": "text", "label": "説明", "default": "大切にされてきた一着を、次の持ち主へつなぐ。そして、その価値をもう一度見つめ直す。" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ブランド名の由来",
+      "blocks": [
+        { "type": "part" },
+        {
+          "type": "part",
+          "settings": {
+            "letters": "LU",
+            "words": "Luminous / Luxury",
+            "meaning": "輝き・ラグジュアリー",
+            "related": "",
+            "text": "時代を越えても色あせない、メゾンの仕立てと素材の輝き。"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

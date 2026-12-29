@@ -107,7 +107,32 @@
         "button_label": "私たちについて",
         "button_link": "",
         "height": "medium"
-      }
+      },
+      "disabled": true
+    },
+    "brand_origin": {
+      "type": "brand-origin",
+      "blocks": {
+        "re": {
+          "type": "part",
+          "settings": {}
+        },
+        "lu": {
+          "type": "part",
+          "settings": {
+            "letters": "LU",
+            "words": "Luminous / Luxury",
+            "meaning": "輝き・ラグジュアリー",
+            "related": "",
+            "text": "時代を越えても色あせない、メゾンの仕立てと素材の輝き。"
+          }
+        }
+      },
+      "block_order": [
+        "re",
+        "lu"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -116,6 +141,7 @@
     "lookbook",
     "shop_the_look",
     "spotlight",
+    "brand_origin",
     "story"
   ]
 }
