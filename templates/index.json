@@ -1,210 +1,68 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": {
-      "type": "hero-statement",
-      "settings": {
-        "eyebrow": "WELCOME TO",
-        "heading": "RELU\nARCHIVE",
-        "button_label": "SHOP NOW",
-        "button_link": "shopify://collections/all",
-        "background": "#ECB572",
-        "text_color": "#ffffff",
-        "overlay_opacity": 20,
-        "height": "large",
-        "show_logo": true,
-        "logo_width": 560,
-        "logo_layout": "stacked"
-      },
-      "disabled": true
-    },
-    "new_arrivals": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "New Arrivals",
-        "products_to_show": 8,
-        "columns": 4,
-        "heading_alignment": "left",
-        "show_view_all": true,
-        "view_all_style": "link",
-        "view_all_label": "View all",
-        "collection": "new-arrivals",
-        "eyebrow": "JUST ARRIVED"
-      }
-    },
-    "lookbook": {
-      "type": "lookbook-grid",
-      "blocks": {
-        "l1": {
-          "type": "image",
-          "settings": {}
-        },
-        "l2": {
-          "type": "image",
-          "settings": {}
-        },
-        "l3": {
-          "type": "image",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3"
-      ],
-      "settings": {
-        "heading": "",
-        "columns": 3,
-        "image_ratio": "portrait"
-      },
-      "disabled": true
-    },
-    "shop_the_look": {
-      "type": "shop-the-look",
-      "settings": {
-        "heading": "SHOP THE LOOK",
-        "button_label": "View the piece",
-        "reverse": false
-      },
-      "disabled": true
-    },
-    "spotlight": {
-      "type": "spotlight-slideshow",
-      "blocks": {
-        "s1": {
-          "type": "slide",
-          "settings": {
-            "eyebrow": "PICK UP",
-            "heading": "Brand name",
-            "text": "<p>Introduce a featured piece or house.</p>",
-            "link_label": "Discover more",
-            "link": "shopify://collections/all"
-          }
-        },
-        "s2": {
-          "type": "slide",
-          "settings": {
-            "eyebrow": "NEW IN",
-            "heading": "Collection name",
-            "text": "<p>Tell customers what makes your latest arrivals special.</p>",
-            "link_label": "Discover more",
-            "link": "shopify://collections/all"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2"
-      ],
-      "settings": {
-        "label": "Spotlight",
-        "autoplay": true,
-        "speed": 6
-      },
-      "disabled": true
-    },
-    "story": {
-      "type": "story-overlay",
-      "settings": {
-        "background": "#8B7355",
-        "heading": "",
-        "text": "<p>Share how your shop began and what guides your selection.</p><p>A few short sentences work best.</p>",
-        "button_label": "About us",
-        "button_link": "",
-        "height": "medium"
-      },
-      "disabled": true
-    },
-    "brand_origin": {
-      "type": "brand-origin",
-      "blocks": {
-        "re": {
-          "type": "part",
-          "settings": {
-            "letters": "RE",
-            "words": "Relay / Revalue",
-            "meaning": "To pass on, and to value anew",
-            "related": "Reuse · Revival",
-            "text": "A piece cherished by one owner, carried on to the next, and valued once again."
-          }
-        },
-        "lu": {
-          "type": "part",
-          "settings": {
-            "letters": "LU",
-            "words": "Luminous / Luxury",
-            "meaning": "Radiance and luxury",
-            "related": "",
-            "text": "The craft and materials of the great houses, still radiant decades on."
-          }
-        }
-      },
-      "block_order": [
-        "re",
-        "lu"
-      ],
-      "settings": {
-        "heading": "A light passed from hand to hand.",
-        "body": "<p>We carry forward the value and history of cherished luxury pieces, and let them shine again for their next owner.</p><p>At RELU ARCHIVE, every piece's story becomes the beginning of a new one.</p>",
-        "tagline": "Luxury, Passed On.",
-        "background": "#D9D2C5",
-        "accent_color": "#6B4A2B",
-        "text_color": "#2A2622"
-      }
-    },
     "hero_slider": {
       "type": "hero-feature-slider",
       "blocks": {
         "chanel": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/2026-12-29_23.09.33.png",
+            "image_position": "object-position: center center",
             "eyebrow": "FEATURE 01 · CHANEL 1980s–2000s",
             "title": "The Chanel",
             "title_emphasis": "Edit.",
             "text": "Tweed, quilting and gilt buttons: the codes of the house, from the eighties onward.",
             "link_label": "Explore the feature",
             "link": "shopify://collections/chanel",
-            "nav_label": "Chanel",
-            "image_position": "object-position: center center"
+            "nav_label": "Chanel"
           }
         },
         "dior": {
           "type": "slide",
           "settings": {
+            "image_position": "object-position: center center",
             "eyebrow": "FEATURE 02 · CHRISTIAN DIOR · THE GALLIANO YEARS",
             "title": "Dior by",
             "title_emphasis": "Galliano.",
             "text": "Romantic, theatrical and precisely cut: pieces from John Galliano's years at Dior.",
             "link_label": "Explore the feature",
             "link": "shopify://collections/christian-dior",
-            "nav_label": "Dior",
-            "image_position": "object-position: center center"
+            "nav_label": "Dior"
           }
         },
         "gucci": {
           "type": "slide",
           "settings": {
+            "image_position": "object-position: center center",
             "eyebrow": "FEATURE 03 · GUCCI · THE TOM FORD YEARS",
             "title": "Gucci by",
             "title_emphasis": "Tom Ford.",
             "text": "The sharp, sensual Gucci of 1994 to 2004, when Tom Ford redefined the house.",
             "link_label": "Explore the feature",
             "link": "shopify://collections/gucci",
-            "nav_label": "Gucci",
-            "image_position": "object-position: center center"
+            "nav_label": "Gucci"
           }
         },
         "fur": {
           "type": "slide",
           "settings": {
+            "image_position": "object-position: center center",
             "eyebrow": "FEATURE 04 · VINTAGE FUR",
             "title": "Vintage",
             "title_emphasis": "Fur.",
             "text": "Mink, fox and sable, chosen for their colour and hand.",
             "link_label": "Explore the feature",
             "link": "shopify://collections/vintage-fur",
-            "nav_label": "Fur",
-            "image_position": "object-position: center center"
+            "nav_label": "Fur"
           }
         }
       },
@@ -224,8 +82,8 @@
         "button2_label": "Shop by House",
         "button2_link": "shopify://collections",
         "interval": 5,
-        "background": "#D9D2C5",
-        "text_color": "#2A2622"
+        "background": "#d9d2c5",
+        "text_color": "#2a2622"
       }
     },
     "trust": {
@@ -260,6 +118,20 @@
       ],
       "settings": {}
     },
+    "new_arrivals": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "JUST ARRIVED",
+        "heading": "New Arrivals",
+        "collection": "new-arrivals",
+        "products_to_show": 8,
+        "columns": 4,
+        "heading_alignment": "left",
+        "show_view_all": true,
+        "view_all_style": "link",
+        "view_all_label": "View all"
+      }
+    },
     "houses": {
       "type": "house-list",
       "blocks": {
@@ -268,6 +140,13 @@
           "settings": {
             "collection": "chanel",
             "name": "CHANEL"
+          }
+        },
+        "hermes": {
+          "type": "house",
+          "settings": {
+            "collection": "hermes",
+            "name": "HERMÈS"
           }
         },
         "gucci": {
@@ -325,13 +204,6 @@
             "collection": "vintage-fur",
             "name": "VINTAGE FUR"
           }
-        },
-        "hermes": {
-          "type": "house",
-          "settings": {
-            "collection": "hermes",
-            "name": "HERMÈS"
-          }
         }
       },
       "block_order": [
@@ -353,7 +225,7 @@
         "text": "Archive pieces from the great houses, with new names joining the archive.",
         "link_label": "View all houses",
         "link": "shopify://collections",
-        "background": "#EFE9DF"
+        "background": "#efe9df"
       }
     },
     "eras": {
@@ -407,8 +279,8 @@
         "heading": "Every era,",
         "heading_emphasis": "one archive.",
         "text": "Find a piece by the era it was made, from the eighties and before to today.",
-        "background": "#2A2622",
-        "text_color": "#F7F3EC"
+        "background": "#2a2622",
+        "text_color": "#f7f3ec"
       }
     },
     "showroom": {
@@ -442,6 +314,7 @@
         "prices"
       ],
       "settings": {
+        "image_position": "object-position: center center",
         "eyebrow": "VISIT THE SHOWROOM · TOKYO",
         "heading": "By Appointment,",
         "heading_emphasis": "in Ueno.",
@@ -449,7 +322,49 @@
         "button_label": "Request a visit",
         "button_link": "/pages/showroom?view=showroom",
         "note": "Tell us your preferred dates and we will reply by email to confirm.",
-        "background": "#F7F3EC"
+        "background": "#f7f3ec"
+      }
+    },
+    "brand_origin": {
+      "type": "brand-origin",
+      "blocks": {
+        "re": {
+          "type": "part",
+          "settings": {
+            "letters": "RE",
+            "words": "Relay / Revalue",
+            "meaning": "To pass on, and to value anew",
+            "related": "Reuse · Revival",
+            "text": "A piece cherished by one owner, carried on to the next, and valued once again."
+          }
+        },
+        "lu": {
+          "type": "part",
+          "settings": {
+            "letters": "LU",
+            "words": "Luminous / Luxury",
+            "meaning": "Radiance and luxury",
+            "related": "",
+            "text": "The craft and materials of the great houses, still radiant decades on."
+          }
+        }
+      },
+      "block_order": [
+        "re",
+        "lu"
+      ],
+      "settings": {
+        "eyebrow": "THE NAME",
+        "word": "RELU",
+        "formula": "RE + LU",
+        "heading": "A light passed from hand to hand.",
+        "body": "<p>We carry forward the value and history of cherished luxury pieces, and let them shine again for their next owner.</p><p>At RELU ARCHIVE, every piece's story becomes the beginning of a new one.</p>",
+        "tagline": "Luxury, Passed On.",
+        "button_label": "",
+        "button_link": "",
+        "background": "#d9d2c5",
+        "text_color": "#2a2622",
+        "accent_color": "#6b4a2b"
       }
     },
     "instagram": {
@@ -457,27 +372,39 @@
       "blocks": {
         "i1": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "link": ""
+          }
         },
         "i2": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "link": ""
+          }
         },
         "i3": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "link": ""
+          }
         },
         "i4": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "link": ""
+          }
         },
         "i5": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "link": ""
+          }
         },
         "i6": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -503,6 +430,118 @@
         "placeholder": "Email address",
         "button_label": "Sign up",
         "success_message": "Thank you. You're on the list."
+      }
+    },
+    "hero": {
+      "type": "hero-statement",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "WELCOME TO",
+        "show_logo": true,
+        "logo_layout": "stacked",
+        "logo_width": 560,
+        "heading": "RELU\nARCHIVE",
+        "text": "",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections/all",
+        "background": "#ecb572",
+        "text_color": "#ffffff",
+        "overlay_opacity": 20,
+        "height": "large"
+      }
+    },
+    "lookbook": {
+      "type": "lookbook-grid",
+      "blocks": {
+        "l1": {
+          "type": "image",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "l2": {
+          "type": "image",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "l3": {
+          "type": "image",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "columns": 3,
+        "image_ratio": "portrait"
+      }
+    },
+    "shop_the_look": {
+      "type": "shop-the-look",
+      "disabled": true,
+      "settings": {
+        "product": "",
+        "heading": "SHOP THE LOOK",
+        "button_label": "View the piece",
+        "reverse": false
+      }
+    },
+    "spotlight": {
+      "type": "spotlight-slideshow",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "PICK UP",
+            "heading": "Brand name",
+            "text": "<p>Introduce a featured piece or house.</p>",
+            "link_label": "Discover more",
+            "link": "shopify://collections/all"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "NEW IN",
+            "heading": "Collection name",
+            "text": "<p>Tell customers what makes your latest arrivals special.</p>",
+            "link_label": "Discover more",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2"
+      ],
+      "disabled": true,
+      "settings": {
+        "label": "Spotlight",
+        "autoplay": true,
+        "speed": 6
+      }
+    },
+    "story": {
+      "type": "story-overlay",
+      "disabled": true,
+      "settings": {
+        "background": "#8b7355",
+        "heading": "",
+        "text": "<p>Share how your shop began and what guides your selection.</p><p>A few short sentences work best.</p>",
+        "button_label": "About us",
+        "button_link": "",
+        "height": "medium"
       }
     }
   },
