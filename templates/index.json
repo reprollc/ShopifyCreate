@@ -325,10 +325,18 @@
             "collection": "vintage-fur",
             "name": "VINTAGE FUR"
           }
+        },
+        "hermes": {
+          "type": "house",
+          "settings": {
+            "collection": "hermes",
+            "name": "HERMÈS"
+          }
         }
       },
       "block_order": [
         "chanel",
+        "hermes",
         "gucci",
         "christian-dior",
         "fendi",
