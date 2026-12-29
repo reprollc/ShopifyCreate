@@ -31,7 +31,7 @@
       </dl>
     {%- endif -%}
     {%- if section.settings.button_label != blank -%}
-      <a href="{{ section.settings.button_link | default: '/pages/showroom' }}" class="ra-button ra-button--dark ra-showroom__button">{{ section.settings.button_label | escape }}</a>
+      <a href="{{ section.settings.button_link | default: '/pages/showroom?view=showroom' }}" class="ra-button ra-button--dark ra-showroom__button">{{ section.settings.button_label | escape }}</a>
     {%- endif -%}
     {%- if section.settings.note != blank -%}<p class="ra-showroom__note">{{ section.settings.note | escape }}</p>{%- endif -%}
   </div>
@@ -59,7 +59,7 @@
     { "type": "text", "id": "heading_emphasis", "label": "見出し（斜体の部分）", "default": "in Ueno." },
     { "type": "textarea", "id": "text", "label": "説明文", "default": "Try on pieces at our private showroom in Ueno, Tokyo. Visits are by appointment only, and pieces bought at the showroom are offered at special in-store prices." },
     { "type": "text", "id": "button_label", "label": "ボタンのラベル", "default": "Request a visit" },
-    { "type": "url", "id": "button_link", "label": "ボタンのリンク（空欄なら予約ページ /pages/showroom）" },
+    { "type": "url", "id": "button_link", "label": "ボタンのリンク（空欄なら予約ページ）" },
     { "type": "text", "id": "note", "label": "ボタンの下の補足", "default": "Tell us your preferred dates and we will reply by email to confirm." },
     { "type": "color", "id": "background", "label": "背景色", "default": "#F7F3EC" }
   ],

@@ -439,7 +439,7 @@
         "heading_emphasis": "in Ueno.",
         "text": "Try on pieces at our private showroom in Ueno, Tokyo. Visits are by appointment only, and pieces bought at the showroom are offered at special in-store prices.",
         "button_label": "Request a visit",
-        "button_link": "shopify://pages/showroom",
+        "button_link": "/pages/showroom?view=showroom",
         "note": "Tell us your preferred dates and we will reply by email to confirm.",
         "background": "#F7F3EC"
       }
