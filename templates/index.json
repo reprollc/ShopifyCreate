@@ -374,44 +374,69 @@
     "instagram": {
       "type": "instagram-grid",
       "blocks": {
+        "instafeed_app_block_GEbVtP": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        },
         "i1": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "link": ""
           }
         },
         "i2": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "link": ""
           }
         },
         "i3": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "link": ""
           }
         },
         "i4": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "link": ""
           }
         },
         "i5": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "link": ""
           }
         },
         "i6": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "link": ""
           }
         }
       },
       "block_order": [
+        "instafeed_app_block_GEbVtP",
         "i1",
         "i2",
         "i3",
@@ -422,8 +447,8 @@
       "settings": {
         "eyebrow": "ON INSTAGRAM",
         "heading": "Up close",
-        "handle": "@reru_archive",
-        "profile_url": "https://www.instagram.com/reru_archive/"
+        "handle": "@relu_archive",
+        "profile_url": "https://www.instagram.com/relu_archive/"
       }
     },
     "newsletter": {
