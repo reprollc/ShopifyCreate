@@ -317,7 +317,8 @@
         "prices"
       ],
       "settings": {
-        "image_position": "object-position: center center",
+        "image": "shopify://shop_images/IMG_2229.jpg",
+        "image_position": "object-position: center bottom",
         "eyebrow": "VISIT THE SHOWROOM · TOKYO",
         "heading": "By Appointment,",
         "heading_emphasis": "in Ueno.",
