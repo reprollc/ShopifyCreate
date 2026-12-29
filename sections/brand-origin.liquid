@@ -65,23 +65,74 @@
   "name": "ブランド名の由来",
   "class": "section-brand-origin",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "THE NAME" },
-    { "type": "text", "id": "word", "label": "ブランド名", "default": "RELU" },
-    { "type": "text", "id": "formula", "label": "名前の成り立ち", "default": "RE + LU" },
-    { "type": "text", "id": "heading", "label": "メッセージの見出し", "default": "輝きを、人から人へ。" },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "小見出し",
+      "default": "THE NAME"
+    },
+    {
+      "type": "text",
+      "id": "word",
+      "label": "ブランド名",
+      "default": "RELU"
+    },
+    {
+      "type": "text",
+      "id": "formula",
+      "label": "名前の成り立ち",
+      "default": "RE + LU"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "メッセージの見出し",
+      "default": "A light passed from hand to hand."
+    },
     {
       "type": "richtext",
       "id": "body",
       "label": "メッセージの本文",
-      "default": "<p>大切にされてきたブランド品の価値と歴史を受け継ぎ、もう一度輝かせて、次の持ち主へ。</p><p>RELU ARCHIVE は、一着ごとの物語を、新しい物語へつなぐアーカイブです。</p>"
+      "default": "<p>We carry forward the value and history of cherished luxury pieces, and let them shine again for their next owner.</p><p>At RELU ARCHIVE, every piece's story becomes the beginning of a new one.</p>"
     },
-    { "type": "text", "id": "tagline", "label": "ブランドコンセプト（英語）", "default": "Luxury, Passed On." },
-    { "type": "text", "id": "button_label", "label": "リンクのラベル" },
-    { "type": "url", "id": "button_link", "label": "リンク" },
-    { "type": "header", "content": "色" },
-    { "type": "color", "id": "background", "label": "背景色", "default": "#F4F1EA" },
-    { "type": "color", "id": "text_color", "label": "文字色", "default": "#1A1A1A" },
-    { "type": "color", "id": "accent_color", "label": "アクセント色", "default": "#8A3B22" }
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "ブランドコンセプト（英語）",
+      "default": "Luxury, Passed On."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "リンクのラベル"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "リンク"
+    },
+    {
+      "type": "header",
+      "content": "色"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "背景色",
+      "default": "#F4F1EA"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "文字色",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "アクセント色",
+      "default": "#8A3B22"
+    }
   ],
   "blocks": [
     {
@@ -89,11 +140,36 @@
       "name": "文字の意味",
       "limit": 4,
       "settings": [
-        { "type": "text", "id": "letters", "label": "文字", "default": "RE" },
-        { "type": "text", "id": "words", "label": "元になった言葉", "default": "Relay / Revalue" },
-        { "type": "text", "id": "meaning", "label": "意味", "default": "受け継ぐ・価値を見つめ直す" },
-        { "type": "text", "id": "related", "label": "関連する言葉", "default": "Reuse · Revival" },
-        { "type": "textarea", "id": "text", "label": "説明", "default": "大切にされてきた一着を、次の持ち主へつなぐ。そして、その価値をもう一度見つめ直す。" }
+        {
+          "type": "text",
+          "id": "letters",
+          "label": "文字",
+          "default": "RE"
+        },
+        {
+          "type": "text",
+          "id": "words",
+          "label": "元になった言葉",
+          "default": "Relay / Revalue"
+        },
+        {
+          "type": "text",
+          "id": "meaning",
+          "label": "意味",
+          "default": "To pass on, and to value anew"
+        },
+        {
+          "type": "text",
+          "id": "related",
+          "label": "関連する言葉",
+          "default": "Reuse · Revival"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "説明",
+          "default": "A piece cherished by one owner, carried on to the next, and valued once again."
+        }
       ]
     }
   ],
@@ -101,15 +177,17 @@
     {
       "name": "ブランド名の由来",
       "blocks": [
-        { "type": "part" },
+        {
+          "type": "part"
+        },
         {
           "type": "part",
           "settings": {
             "letters": "LU",
             "words": "Luminous / Luxury",
-            "meaning": "輝き・ラグジュアリー",
+            "meaning": "Radiance and luxury",
             "related": "",
-            "text": "時代を越えても色あせない、メゾンの仕立てと素材の輝き。"
+            "text": "The craft and materials of the great houses, still radiant decades on."
           }
         }
       ]

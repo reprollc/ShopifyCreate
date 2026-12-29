@@ -118,9 +118,9 @@
           "settings": {
             "letters": "RE",
             "words": "Relay / Revalue",
-            "meaning": "受け継ぐ・価値を見つめ直す",
+            "meaning": "To pass on, and to value anew",
             "related": "Reuse · Revival",
-            "text": "大切にされてきた一着を、次の持ち主へつなぐ。そして、その価値をもう一度見つめ直す。"
+            "text": "A piece cherished by one owner, carried on to the next, and valued once again."
           }
         },
         "lu": {
@@ -128,9 +128,9 @@
           "settings": {
             "letters": "LU",
             "words": "Luminous / Luxury",
-            "meaning": "輝き・ラグジュアリー",
+            "meaning": "Radiance and luxury",
             "related": "",
-            "text": "時代を越えても色あせない、メゾンの仕立てと素材の輝き。"
+            "text": "The craft and materials of the great houses, still radiant decades on."
           }
         }
       },
@@ -139,6 +139,8 @@
         "lu"
       ],
       "settings": {
+        "heading": "A light passed from hand to hand.",
+        "body": "<p>We carry forward the value and history of cherished luxury pieces, and let them shine again for their next owner.</p><p>At RELU ARCHIVE, every piece's story becomes the beginning of a new one.</p>",
         "tagline": "Luxury, Passed On."
       }
     }
