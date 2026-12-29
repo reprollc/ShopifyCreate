@@ -1,4 +1,5 @@
 start-preview.bat
 start-preview.ps1
+start-preview.command
 .store-password
 README.md
