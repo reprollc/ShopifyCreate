@@ -115,7 +115,13 @@
       "blocks": {
         "re": {
           "type": "part",
-          "settings": {}
+          "settings": {
+            "letters": "RE",
+            "words": "Relay / Revalue",
+            "meaning": "受け継ぐ・価値を見つめ直す",
+            "related": "Reuse · Revival",
+            "text": "大切にされてきた一着を、次の持ち主へつなぐ。そして、その価値をもう一度見つめ直す。"
+          }
         },
         "lu": {
           "type": "part",
@@ -132,7 +138,9 @@
         "re",
         "lu"
       ],
-      "settings": {}
+      "settings": {
+        "tagline": "Luxury, Passed On."
+      }
     }
   },
   "order": [
