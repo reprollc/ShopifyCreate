@@ -210,14 +210,14 @@
       "name": "商品詳細（表）",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "heading", "label": "見出し", "default": "商品詳細" },
+        { "type": "text", "id": "heading", "label": "見出し", "default": "Details" },
         { "type": "header", "content": "コンディションのランクの説明" },
         { "type": "paragraph", "content": "メタフィールド「コンディション」に入力したランクの横に、この説明が表示されます" },
-        { "type": "text", "id": "rank_s", "label": "S", "default": "新品・未使用に近い状態" },
-        { "type": "text", "id": "rank_a", "label": "A", "default": "目立つ傷や汚れのない美品" },
-        { "type": "text", "id": "rank_ab", "label": "AB", "default": "多少の使用感はあるものの、良好な状態" },
-        { "type": "text", "id": "rank_b", "label": "B", "default": "使用感や小さな傷・汚れがある状態" },
-        { "type": "text", "id": "rank_c", "label": "C", "default": "目立つ傷・汚れ・ダメージがある状態" }
+        { "type": "text", "id": "rank_s", "label": "S", "default": "Unworn or nearly new" },
+        { "type": "text", "id": "rank_a", "label": "A", "default": "Excellent, with no noticeable flaws" },
+        { "type": "text", "id": "rank_ab", "label": "AB", "default": "Very good, with light signs of wear" },
+        { "type": "text", "id": "rank_b", "label": "B", "default": "Good, with visible wear or minor flaws" },
+        { "type": "text", "id": "rank_c", "label": "C", "default": "Fair, with noticeable flaws or damage" }
       ]
     },
     {
@@ -225,21 +225,21 @@
       "name": "サイズ（実寸の表）",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "heading", "label": "見出し", "default": "サイズ（実寸）" },
-        { "type": "text", "id": "note", "label": "注記", "default": "平置きで測った実寸です。多少の誤差はご了承ください。" }
+        { "type": "text", "id": "heading", "label": "見出し", "default": "Measurements" },
+        { "type": "text", "id": "note", "label": "注記", "default": "Measured flat. Please allow for slight variations." }
       ]
     },
     {
       "type": "text",
       "name": "テキスト",
-      "settings": [{ "type": "richtext", "id": "text", "label": "テキスト", "default": "<p>テキストを入力</p>" }]
+      "settings": [{ "type": "richtext", "id": "text", "label": "テキスト", "default": "<p>Add text</p>" }]
     },
     {
       "type": "collapsible",
       "name": "折りたたみ",
       "settings": [
-        { "type": "text", "id": "heading", "label": "見出し", "default": "配送について" },
-        { "type": "richtext", "id": "content", "label": "内容", "default": "<p>ご注文から3〜5営業日以内に発送いたします。</p>" },
+        { "type": "text", "id": "heading", "label": "見出し", "default": "Shipping" },
+        { "type": "richtext", "id": "content", "label": "内容", "default": "<p>Orders ship from Japan within 3–5 business days.</p>" },
         { "type": "page", "id": "page", "label": "ページの内容を表示" }
       ]
     },
@@ -248,7 +248,7 @@
       "name": "問い合わせボタン",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "label", "label": "ラベル", "default": "この商品について問い合わせる" },
+        { "type": "text", "id": "label", "label": "ラベル", "default": "Ask about this piece" },
         { "type": "page", "id": "page", "label": "問い合わせページ", "info": "未設定の場合は /pages/contact に移動します。商品名が問い合わせ内容に自動入力されます" }
       ]
     },

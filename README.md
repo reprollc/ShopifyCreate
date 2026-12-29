@@ -27,7 +27,7 @@ sections/    テーマエディタで編集できるセクション（header-gro
 snippets/    商品カード・価格・アイコンなどの部品
 assets/      base.css / theme.js
 config/      テーマ設定（カラー・フォント・レイアウト・SNS など）
-locales/     ja.default.json（既定）/ en.json
+locales/     en.default.json（既定・英語）/ ja.json
 ```
 
 ## セットアップ

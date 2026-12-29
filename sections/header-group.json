@@ -5,7 +5,7 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "text": "全国送料無料・税込価格で表示しています",
+        "text": "Shipping worldwide from Japan",
         "link": "",
         "background": "#F1F1EE",
         "text_color": "#555555"

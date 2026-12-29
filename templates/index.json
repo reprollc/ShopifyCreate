@@ -60,7 +60,7 @@
       "type": "shop-the-look",
       "settings": {
         "heading": "SHOP THE LOOK",
-        "button_label": "この商品を見る",
+        "button_label": "View the piece",
         "reverse": false
       }
     },
@@ -71,9 +71,9 @@
           "type": "slide",
           "settings": {
             "eyebrow": "PICK UP",
-            "heading": "ブランド名",
-            "text": "<p>注目のアイテムやブランドを紹介しましょう。</p>",
-            "link_label": "もっと見る",
+            "heading": "Brand name",
+            "text": "<p>Introduce a featured piece or house.</p>",
+            "link_label": "Discover more",
             "link": "shopify://collections/all"
           }
         },
@@ -81,9 +81,9 @@
           "type": "slide",
           "settings": {
             "eyebrow": "NEW IN",
-            "heading": "コレクション名",
-            "text": "<p>新しく入荷したアイテムの魅力を伝えましょう。</p>",
-            "link_label": "もっと見る",
+            "heading": "Collection name",
+            "text": "<p>Tell customers what makes your latest arrivals special.</p>",
+            "link_label": "Discover more",
             "link": "shopify://collections/all"
           }
         }
@@ -93,7 +93,7 @@
         "s2"
       ],
       "settings": {
-        "label": "ピックアップ",
+        "label": "Spotlight",
         "autoplay": true,
         "speed": 6
       }
@@ -103,8 +103,8 @@
       "settings": {
         "background": "#8B7355",
         "heading": "",
-        "text": "<p>ブランドの始まりや、商品選びへのこだわりをここで伝えましょう。</p><p>お客様に届けたい想いを、短い文章でまとめるのがおすすめです。</p>",
-        "button_label": "私たちについて",
+        "text": "<p>Share how your shop began and what guides your selection.</p><p>A few short sentences work best.</p>",
+        "button_label": "About us",
         "button_link": "",
         "height": "medium"
       },

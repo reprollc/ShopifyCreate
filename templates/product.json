@@ -29,15 +29,15 @@
         "shipping": {
           "type": "collapsible",
           "settings": {
-            "heading": "配送について",
-            "content": "<p>ご注文から3〜5営業日以内に発送いたします。</p>"
+            "heading": "Shipping",
+            "content": "<p>Orders ship from Japan within 3–5 business days.</p>"
           }
         },
         "returns": {
           "type": "collapsible",
           "settings": {
-            "heading": "返品・交換について",
-            "content": "<p>商品到着後7日以内にご連絡ください。</p>"
+            "heading": "Returns & Exchanges",
+            "content": "<p>Please contact us within 7 days of delivery.</p>"
           }
         },
         "share": {
@@ -47,34 +47,34 @@
         "question": {
           "type": "question",
           "settings": {
-            "label": "この商品について問い合わせる"
+            "label": "Ask about this piece"
           }
         },
         "hold": {
           "type": "collapsible",
           "settings": {
-            "heading": "お取り置き・お支払いについて",
-            "content": "<p>お取り置きやお支払い方法については、お気軽にお問い合わせください。</p>"
+            "heading": "Holds & Payment",
+            "content": "<p>For holds or payment options, please feel free to contact us.</p>"
           }
         },
         "specs": {
           "type": "specs",
           "settings": {
-            "heading": "商品詳細"
+            "heading": "Details"
           }
         },
         "measurements": {
           "type": "measurements",
           "settings": {
-            "heading": "サイズ（実寸）",
-            "note": "平置きで測った実寸です。多少の誤差はご了承ください。"
+            "heading": "Measurements",
+            "note": "Measured flat. Please allow for slight variations."
           }
         },
         "authenticity": {
           "type": "collapsible",
           "settings": {
-            "heading": "真贋・ヴィンテージ品について",
-            "content": "<p>当店の商品はすべて、専門のスタッフが真贋を確認した正規品です。</p><p>ヴィンテージ品のため、記載のない小さな傷や使用感がある場合があります。状態は商品画像とあわせてご確認ください。</p>"
+            "heading": "Authenticity & Condition",
+            "content": "<p>Every piece is authenticated by our specialists before it is listed.</p><p>As these are vintage pieces, they may show minor signs of wear not mentioned in the description. Please review the photos along with the condition notes.</p>"
           }
         }
       },
@@ -100,7 +100,7 @@
     "recommendations": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "こちらもおすすめ",
+        "heading": "You may also like",
         "products_to_show": 4
       }
     },
