@@ -56,6 +56,7 @@
         "fur": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/e3cd073267ae8739600a714d2592a2af.png",
             "image_position": "object-position: center center",
             "eyebrow": "FEATURE 04 · VINTAGE FUR",
             "title": "Vintage",
