@@ -40,6 +40,20 @@
             "nav_label": "Dior"
           }
         },
+        "hermes": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/IMG_6070_2.jpg",
+            "image_position": "object-position: center center",
+            "eyebrow": "FEATURE 03 · HERMÈS · THE MARGIELA YEARS",
+            "title": "Hermès by",
+            "title_emphasis": "Margiela.",
+            "text": "Quiet, precise and made to last: the house under Martin Margiela, 1997 to 2003.",
+            "link_label": "Explore the feature",
+            "link": "shopify://collections/hermes",
+            "nav_label": "Hermès"
+          }
+        },
         "fur": {
           "type": "slide",
           "settings": {
@@ -52,19 +66,6 @@
             "link_label": "Explore the feature",
             "link": "shopify://collections/vintage-fur",
             "nav_label": "Fur"
-          }
-        },
-        "hermes": {
-          "type": "slide",
-          "settings": {
-            "eyebrow": "FEATURE 03 · HERMÈS · THE MARGIELA YEARS",
-            "title": "Hermès by",
-            "title_emphasis": "Margiela.",
-            "text": "Quiet, precise and made to last: the house under Martin Margiela, 1997 to 2003.",
-            "link_label": "Explore the feature",
-            "link": "shopify://collections/hermes",
-            "nav_label": "Hermès",
-            "image_position": "object-position: center center"
           }
         }
       },
