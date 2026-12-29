@@ -29,7 +29,8 @@
         "dior": {
           "type": "slide",
           "settings": {
-            "image_position": "object-position: center center",
+            "image": "shopify://shop_images/IMG_2582.jpg",
+            "image_position": "object-position: center top",
             "eyebrow": "FEATURE 02 · CHRISTIAN DIOR · THE GALLIANO YEARS",
             "title": "Dior by",
             "title_emphasis": "Galliano.",
