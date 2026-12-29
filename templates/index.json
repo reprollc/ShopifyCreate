@@ -40,19 +40,6 @@
             "nav_label": "Dior"
           }
         },
-        "gucci": {
-          "type": "slide",
-          "settings": {
-            "image_position": "object-position: center center",
-            "eyebrow": "FEATURE 03 · GUCCI · THE TOM FORD YEARS",
-            "title": "Gucci by",
-            "title_emphasis": "Tom Ford.",
-            "text": "The sharp, sensual Gucci of 1994 to 2004, when Tom Ford redefined the house.",
-            "link_label": "Explore the feature",
-            "link": "shopify://collections/gucci",
-            "nav_label": "Gucci"
-          }
-        },
         "fur": {
           "type": "slide",
           "settings": {
@@ -66,12 +53,25 @@
             "link": "shopify://collections/vintage-fur",
             "nav_label": "Fur"
           }
+        },
+        "hermes": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "FEATURE 03 · HERMÈS · THE MARGIELA YEARS",
+            "title": "Hermès by",
+            "title_emphasis": "Margiela.",
+            "text": "Quiet, precise and made to last: the house under Martin Margiela, 1997 to 2003.",
+            "link_label": "Explore the feature",
+            "link": "shopify://collections/hermes",
+            "nav_label": "Hermès",
+            "image_position": "object-position: center center"
+          }
         }
       },
       "block_order": [
         "chanel",
         "dior",
-        "gucci",
+        "hermes",
         "fur"
       ],
       "settings": {
