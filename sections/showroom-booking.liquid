@@ -1,0 +1,81 @@
+{%- comment -%}
+  ショールームの来店予約フォームです。送信内容は、ストアのメールアドレスに届きます。
+  管理画面でページ（例：Showroom）を作り、テンプレートに「page.showroom」を選ぶと表示されます。
+{%- endcomment -%}
+<section class="section ra-booking">
+  <div class="page-width page-width--narrow">
+    {%- if section.settings.eyebrow != blank -%}<p class="ra-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h1 class="ra-heading">{{ section.settings.heading | escape }}</h1>{%- endif -%}
+    {%- if section.settings.text != blank -%}<div class="ra-booking__text rte">{{ section.settings.text }}</div>{%- endif -%}
+
+    {%- form 'contact', id: 'ShowroomBookingForm', class: 'form ra-booking__form' -%}
+      <input type="hidden" name="contact[Request]" value="Showroom visit">
+      {%- if form.posted_successfully? -%}
+        <p class="form-message form-message--success" role="status">{{ section.settings.success_message | escape }}</p>
+      {%- elsif form.errors -%}
+        <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+
+      <div class="ra-booking__grid">
+        <div class="form__row">
+          <label for="BookingName">Name <span aria-hidden="true">*</span></label>
+          <input id="BookingName" class="field" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}">
+        </div>
+        <div class="form__row">
+          <label for="BookingEmail">Email <span aria-hidden="true">*</span></label>
+          <input id="BookingEmail" class="field" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+        </div>
+        <div class="form__row">
+          <label for="BookingPhone">Phone / WhatsApp</label>
+          <input id="BookingPhone" class="field" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}">
+        </div>
+        <div class="form__row">
+          <label for="BookingGuests">Number of guests <span aria-hidden="true">*</span></label>
+          <select id="BookingGuests" class="field" name="contact[Number of guests]" required>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option>
+          </select>
+        </div>
+        <div class="form__row">
+          <label for="BookingStay">Dates in Japan <span aria-hidden="true">*</span></label>
+          <input id="BookingStay" class="field" type="text" name="contact[Dates in Japan]" placeholder="e.g. Mar 10 – Mar 15" required>
+        </div>
+        <div class="form__row">
+          <label for="BookingDate1">Preferred date &amp; time <span aria-hidden="true">*</span></label>
+          <input id="BookingDate1" class="field" type="text" name="contact[Preferred date 1]" placeholder="e.g. Mar 12, 2 pm" required>
+        </div>
+        <div class="form__row">
+          <label for="BookingDate2">Second choice</label>
+          <input id="BookingDate2" class="field" type="text" name="contact[Preferred date 2]" placeholder="e.g. Mar 13, 11 am">
+        </div>
+        <div class="form__row">
+          <label for="BookingHouses">Houses of interest</label>
+          <input id="BookingHouses" class="field" type="text" name="contact[Houses of interest]" placeholder="e.g. CHANEL, GUCCI">
+        </div>
+      </div>
+      <div class="form__row">
+        <label for="BookingPieces">Pieces you'd like to see</label>
+        <textarea id="BookingPieces" class="field" name="contact[Pieces to see]" rows="3" placeholder="Item names or links from our site"></textarea>
+      </div>
+      <div class="form__row">
+        <label for="BookingBody">Message</label>
+        <textarea id="BookingBody" class="field" name="contact[body]" rows="4">{{ form.body }}</textarea>
+      </div>
+      <button type="submit" class="ra-button ra-button--dark">{{ section.settings.button_label | escape }}</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ショールーム予約フォーム",
+  "class": "section-ra-booking",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "VISIT THE SHOWROOM · TOKYO" },
+    { "type": "text", "id": "heading", "label": "見出し", "default": "Request a Visit" },
+    { "type": "richtext", "id": "text", "label": "説明文", "default": "<p>Our showroom in Ueno, Tokyo is open by appointment only. Tell us when you will be in Japan and your preferred dates, and we will reply by email to confirm your visit and share the address.</p><p>Pieces bought at the showroom are offered at special in-store prices.</p>" },
+    { "type": "text", "id": "button_label", "label": "送信ボタンのラベル", "default": "Send request" },
+    { "type": "text", "id": "success_message", "label": "送信後のメッセージ", "default": "Thank you. We have received your request and will reply by email shortly." }
+  ],
+  "presets": [{ "name": "ショールーム予約フォーム" }]
+}
+{% endschema %}

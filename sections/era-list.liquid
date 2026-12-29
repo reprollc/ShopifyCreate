@@ -1,0 +1,65 @@
+{%- comment -%}
+  年代から探すセクションです。ブロック「年代」で区分を追加・並べ替えできます。
+{%- endcomment -%}
+<section class="ra-eras" style="--ra-eras-bg: {{ section.settings.background }}; --ra-eras-text: {{ section.settings.text_color }};">
+  <div class="page-width">
+    <div class="ra-eras__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="ra-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="ra-heading">
+          {{- section.settings.heading | escape -}}
+          {%- if section.settings.heading_emphasis != blank %} <em>{{ section.settings.heading_emphasis | escape }}</em>{%- endif -%}
+        </h2>
+      </div>
+      {%- if section.settings.text != blank -%}<p class="ra-eras__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <ul class="ra-eras__list" role="list" style="--eras: {{ section.blocks.size | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign url = routes.all_products_collection_url
+          if block.settings.collection != blank
+            assign url = block.settings.collection.url
+          endif
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <a href="{{ url }}" class="ra-eras__link">
+            <span class="ra-eras__decade">{{ block.settings.decade | escape }}</span>
+            <span class="ra-eras__note">{{ block.settings.note | escape | default: '&nbsp;' }}</span>
+            <span class="ra-eras__cta">{{ block.settings.link_label | escape }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "年代から探す",
+  "class": "section-ra-eras",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "SHOP BY ERA" },
+    { "type": "text", "id": "heading", "label": "見出し", "default": "Every era," },
+    { "type": "text", "id": "heading_emphasis", "label": "見出し（斜体の部分）", "default": "one archive." },
+    { "type": "textarea", "id": "text", "label": "説明文", "default": "Find a piece by the era it was made, from the eighties and before to today." },
+    { "type": "color", "id": "background", "label": "背景色", "default": "#2A2622" },
+    { "type": "color", "id": "text_color", "label": "文字色", "default": "#F7F3EC" }
+  ],
+  "blocks": [
+    {
+      "type": "era",
+      "name": "年代",
+      "settings": [
+        { "type": "text", "id": "decade", "label": "年代（大きな文字）", "default": "1990s" },
+        { "type": "text", "id": "note", "label": "補足（例：& Earlier）" },
+        { "type": "collection", "id": "collection", "label": "コレクション" },
+        { "type": "text", "id": "link_label", "label": "リンクのラベル", "default": "Shop the era" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "年代から探す", "blocks": [{ "type": "era" }, { "type": "era" }, { "type": "era" }, { "type": "era" }] }
+  ]
+}
+{% endschema %}

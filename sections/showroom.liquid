@@ -1,0 +1,80 @@
+{%- comment -%}
+  ショールームの案内です。右側の一覧はブロック「案内の項目」で編集できます。
+{%- endcomment -%}
+<section class="ra-showroom" style="--ra-showroom-bg: {{ section.settings.background }};">
+  <div class="ra-showroom__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 1600
+        | image_tag: class: 'ra-showroom__image', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy', style: section.settings.image_position
+      }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'ra-showroom__image ra-slide__image--placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="ra-showroom__content">
+    {%- if section.settings.eyebrow != blank -%}<p class="ra-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    <h2 class="ra-heading ra-showroom__heading">
+      {{- section.settings.heading | escape -}}
+      {%- if section.settings.heading_emphasis != blank %} <em>{{ section.settings.heading_emphasis | escape }}</em>{%- endif -%}
+    </h2>
+    {%- if section.settings.text != blank -%}<p class="ra-showroom__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <dl class="ra-showroom__details">
+        {%- for block in section.blocks -%}
+          <div class="ra-showroom__row" {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.label | escape }}</dt>
+            <dd>{{ block.settings.value | escape }}</dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: '/pages/showroom' }}" class="ra-button ra-button--dark ra-showroom__button">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+    {%- if section.settings.note != blank -%}<p class="ra-showroom__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ショールームの案内",
+  "class": "section-ra-showroom",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "写真" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "写真の表示位置",
+      "options": [
+        { "value": "object-position: center top", "label": "上" },
+        { "value": "object-position: center center", "label": "中央" },
+        { "value": "object-position: center bottom", "label": "下" }
+      ],
+      "default": "object-position: center center"
+    },
+    { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "VISIT THE SHOWROOM · TOKYO" },
+    { "type": "text", "id": "heading", "label": "見出し", "default": "By Appointment," },
+    { "type": "text", "id": "heading_emphasis", "label": "見出し（斜体の部分）", "default": "in Ueno." },
+    { "type": "textarea", "id": "text", "label": "説明文", "default": "Try on pieces at our private showroom in Ueno, Tokyo. Visits are by appointment only, and pieces bought at the showroom are offered at special in-store prices." },
+    { "type": "text", "id": "button_label", "label": "ボタンのラベル", "default": "Request a visit" },
+    { "type": "url", "id": "button_link", "label": "ボタンのリンク（空欄なら予約ページ /pages/showroom）" },
+    { "type": "text", "id": "note", "label": "ボタンの下の補足", "default": "Tell us your preferred dates and we will reply by email to confirm." },
+    { "type": "color", "id": "background", "label": "背景色", "default": "#F7F3EC" }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "案内の項目",
+      "settings": [
+        { "type": "text", "id": "label", "label": "項目名", "default": "LOCATION" },
+        { "type": "text", "id": "value", "label": "内容", "default": "Ueno, Tokyo" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "ショールームの案内", "blocks": [{ "type": "detail" }] }
+  ]
+}
+{% endschema %}

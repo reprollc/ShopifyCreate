@@ -390,3 +390,46 @@
     initLocalization();
   });
 })();
+
+/* Feature slider on the homepage hero: auto-advances, pauses on hover/focus. */
+class FeatureSlider extends HTMLElement {
+  connectedCallback() {
+    this.slides = Array.from(this.querySelectorAll('.ra-slide'));
+    this.dots = Array.from(this.querySelectorAll('.ra-slider__dot'));
+    if (this.slides.length < 2) return;
+    this.index = 0;
+    this.interval = parseInt(this.dataset.interval, 10) || 5000;
+    this.style.setProperty('--ra-interval', `${this.interval}ms`);
+    this.dots.forEach((dot) => dot.addEventListener('click', () => this.go(parseInt(dot.dataset.go, 10))));
+    this.addEventListener('mouseenter', () => this.pause());
+    this.addEventListener('mouseleave', () => this.resume());
+    this.addEventListener('focusin', () => this.pause());
+    this.addEventListener('focusout', () => this.resume());
+    this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.Shopify && Shopify.designMode) {
+      document.addEventListener('shopify:block:select', (event) => {
+        const i = this.slides.findIndex((slide) => slide.contains(event.target) || slide === event.target);
+        if (i >= 0) { this.go(i); this.pause(); }
+      });
+    }
+    this.start();
+  }
+  disconnectedCallback() { clearTimeout(this.timer); }
+  start() {
+    clearTimeout(this.timer);
+    if (this.reduceMotion || this.paused) return;
+    this.timer = setTimeout(() => this.go((this.index + 1) % this.slides.length), this.interval);
+  }
+  go(i) {
+    this.index = i;
+    this.slides.forEach((slide, n) => slide.classList.toggle('is-active', n === i));
+    this.dots.forEach((dot, n) => {
+      dot.classList.remove('is-active');
+      if (n === i) { void dot.offsetWidth; dot.classList.add('is-active'); }
+    });
+    this.start();
+  }
+  pause() { this.paused = true; this.classList.add('is-paused'); clearTimeout(this.timer); }
+  resume() { this.paused = false; this.classList.remove('is-paused'); this.go(this.index); }
+}
+if (!customElements.get('feature-slider')) customElements.define('feature-slider', FeatureSlider);

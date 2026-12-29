@@ -1,0 +1,65 @@
+{%- comment -%}
+  取扱ブランドの一覧です。ブロック「ブランド」を追加すると、3列のまま下に増えていきます。
+{%- endcomment -%}
+<section class="ra-houses" style="--ra-houses-bg: {{ section.settings.background }};">
+  <div class="page-width ra-houses__inner">
+    <div class="ra-houses__intro">
+      {%- if section.settings.eyebrow != blank -%}<p class="ra-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="ra-heading">
+        {{- section.settings.heading | escape -}}
+        {%- if section.settings.heading_emphasis != blank -%}<br><em>{{ section.settings.heading_emphasis | escape }}</em>{%- endif -%}
+      </h2>
+      {%- if section.settings.text != blank -%}<p class="ra-houses__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link | default: routes.collections_url }}" class="ra-text-link">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+    <ul class="ra-houses__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign house = block.settings.collection
+          assign name = block.settings.name
+          if name == blank and house != blank
+            assign name = house.title
+          endif
+          assign url = routes.all_products_collection_url
+          if house != blank
+            assign url = house.url
+          endif
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <a href="{{ url }}" class="ra-houses__link">{{ name | escape }}</a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ブランド一覧",
+  "class": "section-ra-houses",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "SHOP BY HOUSE" },
+    { "type": "text", "id": "heading", "label": "見出し（1行目）", "default": "The Houses" },
+    { "type": "text", "id": "heading_emphasis", "label": "見出し（2行目・斜体）", "default": "we collect." },
+    { "type": "textarea", "id": "text", "label": "説明文", "default": "Archive pieces from the great houses, with new names joining the archive." },
+    { "type": "text", "id": "link_label", "label": "リンクのラベル", "default": "View all houses" },
+    { "type": "url", "id": "link", "label": "リンク" },
+    { "type": "color", "id": "background", "label": "背景色", "default": "#EFE9DF" }
+  ],
+  "blocks": [
+    {
+      "type": "house",
+      "name": "ブランド",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "コレクション" },
+        { "type": "text", "id": "name", "label": "表示名（空欄ならコレクション名）" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "ブランド一覧", "blocks": [{ "type": "house" }, { "type": "house" }, { "type": "house" }] }
+  ]
+}
+{% endschema %}

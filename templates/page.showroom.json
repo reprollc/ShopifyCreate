@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "booking": {
+      "type": "showroom-booking",
+      "settings": {}
+    }
+  },
+  "order": ["booking"]
+}

@@ -4,9 +4,14 @@
     {%- assign view_all_as_button = false -%}
     {%- if section.settings.view_all_style == 'button' -%}{%- assign view_all_as_button = true -%}{%- endif -%}
     <div class="section__header{% if section.settings.heading_alignment == 'center' %} section__header--center{% endif %}">
-      {%- if section.settings.heading != blank -%}
-        <h2 class="section__heading">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="ra-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="section__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
       {%- if section.settings.show_view_all and collection != blank and view_all_as_button == false -%}
         <a href="{{ collection.url }}" class="link-arrow">{%- if section.settings.view_all_label != blank -%}{{ section.settings.view_all_label | escape }}{%- else -%}{{ 'sections.featured_collection.view_all' | t }}{%- endif -%}</a>
       {%- endif -%}
@@ -50,6 +55,7 @@
   "name": "おすすめ商品",
   "class": "section-featured-collection",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "小見出し" },
     { "type": "text", "id": "heading", "label": "見出し", "default": "Featured" },
     { "type": "collection", "id": "collection", "label": "コレクション" },
     {

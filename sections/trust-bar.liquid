@@ -1,0 +1,38 @@
+{%- comment -%}
+  安心ポイント（真贋確認・ランク表示・発送など）を横に並べるセクションです。
+{%- endcomment -%}
+<section class="ra-trust">
+  <div class="page-width">
+    <ul class="ra-trust__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="ra-trust__item" {{ block.shopify_attributes }}>
+          <p class="ra-trust__title">{{ block.settings.title | escape }}</p>
+          {%- if block.settings.text != blank -%}
+            <p class="ra-trust__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "安心ポイント",
+  "class": "section-ra-trust",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "ポイント",
+      "settings": [
+        { "type": "text", "id": "title", "label": "タイトル", "default": "Authenticated" },
+        { "type": "textarea", "id": "text", "label": "説明文" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "安心ポイント", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }
+  ]
+}
+{% endschema %}

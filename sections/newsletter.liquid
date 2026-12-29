@@ -1,0 +1,38 @@
+{%- comment -%}
+  メールマガジンの登録欄です。登録したお客様は、管理画面の「顧客管理」に
+  メール配信に同意した顧客として保存され、Shopify Email でお知らせを送れます。
+{%- endcomment -%}
+<section class="ra-newsletter">
+  <div class="page-width ra-newsletter__inner">
+    <div>
+      {%- if section.settings.heading != blank -%}<h2 class="ra-newsletter__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="ra-newsletter__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    {%- form 'customer', id: 'NewsletterForm', class: 'ra-newsletter__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="ra-newsletter__message" role="status">{{ section.settings.success_message | escape }}</p>
+      {%- else -%}
+        <label for="NewsletterEmail" class="visually-hidden">{{ section.settings.placeholder | escape }}</label>
+        <input id="NewsletterEmail" class="ra-newsletter__input" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ section.settings.placeholder | escape }}" value="{{ form.email }}">
+        <button type="submit" class="ra-button ra-button--dark">{{ section.settings.button_label | escape }}</button>
+        {%- if form.errors -%}<p class="ra-newsletter__message ra-newsletter__message--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "メールマガジン登録",
+  "class": "section-ra-newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "見出し", "default": "Be the first to see new arrivals." },
+    { "type": "text", "id": "text", "label": "説明文", "default": "One email when new pieces arrive. No more." },
+    { "type": "text", "id": "placeholder", "label": "入力欄の文字", "default": "Email address" },
+    { "type": "text", "id": "button_label", "label": "ボタンのラベル", "default": "Sign up" },
+    { "type": "text", "id": "success_message", "label": "登録後のメッセージ", "default": "Thank you. You're on the list." }
+  ],
+  "presets": [{ "name": "メールマガジン登録" }]
+}
+{% endschema %}
