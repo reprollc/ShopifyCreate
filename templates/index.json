@@ -201,6 +201,13 @@
             "name": "CELINE"
           }
         },
+        "house_ibbXFD": {
+          "type": "house",
+          "settings": {
+            "collection": "dolce-gabbana",
+            "name": "DOLCE & GABBANA"
+          }
+        },
         "vintage-fur": {
           "type": "house",
           "settings": {
@@ -219,6 +226,7 @@
         "versace",
         "valentino",
         "celine",
+        "house_ibbXFD",
         "vintage-fur"
       ],
       "settings": {
