@@ -86,7 +86,23 @@
               {%- assign label_key = 'products.specs.measure_' | append: key -%}
               <tr>
                 <th scope="row">{{ label_key | t }}</th>
-                <td>{{ value | escape }}{% unless value contains 'cm' %} cm{% endunless %}</td>
+                {%- liquid
+                  assign unit_display = block.settings.unit_display | default: 'both'
+                  assign number_text = value | downcase | remove: 'cm' | replace: ',', '.' | strip
+                  assign cm = number_text | plus: 0
+                  assign inches = cm | divided_by: 2.54 | round: 1
+                -%}
+                <td>
+                  {%- if cm > 0 -%}
+                    {%- case unit_display -%}
+                      {%- when 'cm' -%}{{ cm }} cm
+                      {%- when 'in' -%}{{ inches }} in
+                      {%- else -%}{{ cm }} cm<span class="spec-table__unit"> / {{ inches }} in</span>
+                    {%- endcase -%}
+                  {%- else -%}
+                    {{ value | escape }}
+                  {%- endif -%}
+                </td>
               </tr>
             {%- endif -%}
           {%- endfor -%}

@@ -226,7 +226,19 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "heading", "label": "見出し", "default": "Measurements" },
-        { "type": "text", "id": "note", "label": "注記", "default": "Measured flat. Please allow for slight variations." }
+        { "type": "text", "id": "note", "label": "注記", "default": "Measured flat. Please allow for slight variations." },
+        {
+          "type": "select",
+          "id": "unit_display",
+          "label": "単位の表示",
+          "info": "実寸は cm で入力してください。インチは自動で計算します。",
+          "options": [
+            { "value": "both", "label": "cm とインチの両方" },
+            { "value": "cm", "label": "cm だけ" },
+            { "value": "in", "label": "インチだけ" }
+          ],
+          "default": "both"
+        }
       ]
     },
     {
