@@ -204,6 +204,11 @@
       "measure_inseam": "Inseam",
       "measure_total_length": "Total length",
       "measure_other": "Other"
+    },
+    "facts": {
+      "era": "Era",
+      "condition": "Condition",
+      "size": "Size"
     }
   },
   "sections": {

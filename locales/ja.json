@@ -204,6 +204,11 @@
       "measure_inseam": "股下",
       "measure_total_length": "総丈",
       "measure_other": "その他"
+    },
+    "facts": {
+      "era": "年代",
+      "condition": "コンディション",
+      "size": "サイズ"
     }
   },
   "sections": {

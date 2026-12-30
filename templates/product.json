@@ -13,13 +13,15 @@
         },
         "price": {
           "type": "price",
-          "settings": {}
+          "settings": {
+            "note": "Duties and taxes calculated at checkout"
+          }
         },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_quantity": true,
-            "show_dynamic_checkout": true
+            "show_quantity": false,
+            "show_dynamic_checkout": false
           }
         },
         "description": {
@@ -29,7 +31,7 @@
         "shipping": {
           "type": "collapsible",
           "settings": {
-            "heading": "Shipping",
+            "heading": "Shipping & Duties",
             "content": "<p>Orders ship from Japan within 3–5 business days.</p>"
           }
         },
@@ -76,14 +78,35 @@
             "heading": "Authenticity & Condition",
             "content": "<p>Every piece is authenticated by our specialists before it is listed.</p><p>As these are vintage pieces, they may show minor signs of wear not mentioned in the description. Please review the photos along with the condition notes.</p>"
           }
+        },
+        "facts": {
+          "type": "facts",
+          "settings": {}
+        },
+        "one_of_one": {
+          "type": "one_of_one",
+          "settings": {
+            "text": "One of one. Once it is gone, it is gone."
+          }
+        },
+        "showroom": {
+          "type": "showroom",
+          "settings": {
+            "eyebrow": "In Tokyo?",
+            "text": "Try it on at our Ueno showroom, by appointment.",
+            "link_label": "Request a visit",
+            "link": "/pages/showroom?view=showroom"
+          }
         }
       },
       "block_order": [
         "vendor",
         "title",
         "price",
+        "facts",
         "buy_buttons",
         "question",
+        "one_of_one",
         "specs",
         "measurements",
         "description",
@@ -91,10 +114,11 @@
         "shipping",
         "hold",
         "returns",
+        "showroom",
         "share"
       ],
       "settings": {
-        "gallery_layout": "thumbs-left"
+        "gallery_layout": "stacked"
       }
     },
     "recommendations": {

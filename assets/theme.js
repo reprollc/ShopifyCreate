@@ -76,7 +76,7 @@
     var priceWrap = section.querySelector('[data-product-price]');
 
     function showMedia(mediaId) {
-      if (!mediaId) return;
+      if (!mediaId || section.querySelector('[data-gallery-stacked]')) return;
       section.querySelectorAll('[data-media-id]').forEach(function (el) {
         el.hidden = String(el.dataset.mediaId) !== String(mediaId);
       });

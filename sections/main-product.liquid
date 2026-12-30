@@ -6,15 +6,27 @@
   <div class="page-width main-product__grid">
     <div class="main-product__media">
       {%- if product.media.size > 0 -%}
-        <div class="product-gallery product-gallery--{{ section.settings.gallery_layout }}">
+        {%- assign stacked = false -%}
+        {%- if section.settings.gallery_layout == 'stacked' -%}{%- assign stacked = true -%}{%- endif -%}
+        <div class="product-gallery product-gallery--{{ section.settings.gallery_layout }}"{% if stacked %} data-gallery-stacked{% endif %}>
           <div class="product-gallery__main" data-gallery-main>
             {%- assign featured = current_variant.featured_media | default: product.featured_media -%}
             {%- for media in product.media -%}
               <div class="product-gallery__slide media media--adapt" style="--ratio: {{ media.aspect_ratio | default: 1 }}"
-                data-media-id="{{ media.id }}"{% unless media.id == featured.id %} hidden{% endunless %}>
+                data-media-id="{{ media.id }}"{% unless stacked or media.id == featured.id %} hidden{% endunless %}>
                 {%- case media.media_type -%}
                   {%- when 'image' -%}
-                    {{ media | image_url: width: 1600 | image_tag: sizes: '(min-width: 990px) 55vw, 100vw', widths: '550, 750, 1100, 1400, 1600', loading: 'eager' }}
+                    {%- liquid
+                      assign sizes = '(min-width: 990px) 55vw, 100vw'
+                      if stacked and forloop.first == false
+                        assign sizes = '(min-width: 990px) 28vw, 100vw'
+                      endif
+                      assign loading = 'lazy'
+                      if forloop.index <= 3
+                        assign loading = 'eager'
+                      endif
+                    -%}
+                    {{ media | image_url: width: 1600 | image_tag: sizes: sizes, widths: '550, 750, 1100, 1400, 1600', loading: loading }}
                   {%- when 'video', 'external_video' -%}
                     {{ media | media_tag: image_size: '1100x', autoplay: false, loop: false, controls: true }}
                   {%- when 'model' -%}
@@ -23,7 +35,10 @@
               </div>
             {%- endfor -%}
           </div>
-          {%- if product.media.size > 1 -%}
+          {%- if product.media.size > 1 and stacked -%}
+            <p class="product-gallery__count" aria-hidden="true">{{ product.media.size }} photos · swipe</p>
+          {%- endif -%}
+          {%- if product.media.size > 1 and stacked == false -%}
             <ul class="product-gallery__thumbs">
               {%- for media in product.media -%}
                 <li>
@@ -58,6 +73,45 @@
           {%- when 'price' -%}
             <div class="main-product__price" data-product-price {{ block.shopify_attributes }}>
               {% render 'price', product: product, variant: current_variant %}
+              {%- if block.settings.note != blank -%}<span class="main-product__price-note">{{ block.settings.note | escape }}</span>{%- endif -%}
+            </div>
+
+          {%- when 'facts' -%}
+            {%- liquid
+              assign era = ''
+              for tag in product.tags
+                case tag
+                  when '1980s-earlier'
+                    assign era = '1980s & Earlier'
+                  when '1990s', '2000s', '2010s', '2020s'
+                    assign era = tag
+                endcase
+              endfor
+              assign condition = product.metafields.custom.condition.value | strip
+              assign size = product.metafields.custom.size_label.value | strip
+            -%}
+            {%- if era != blank or condition != blank or size != blank -%}
+              <dl class="product-facts" {{ block.shopify_attributes }}>
+                {%- if era != blank -%}<div class="product-facts__item"><dt>{{ 'products.facts.era' | t }}</dt><dd>{{ era }}</dd></div>{%- endif -%}
+                {%- if condition != blank -%}<div class="product-facts__item"><dt>{{ 'products.facts.condition' | t }}</dt><dd>{{ condition | escape }}</dd></div>{%- endif -%}
+                {%- if size != blank -%}<div class="product-facts__item"><dt>{{ 'products.facts.size' | t }}</dt><dd>{{ size | escape }}</dd></div>{%- endif -%}
+              </dl>
+            {%- endif -%}
+
+          {%- when 'one_of_one' -%}
+            {%- if block.settings.text != blank -%}
+              <p class="product-one-of-one" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+
+          {%- when 'showroom' -%}
+            <div class="product-showroom" {{ block.shopify_attributes }}>
+              <div>
+                {%- if block.settings.eyebrow != blank -%}<p class="ra-eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+                <p class="product-showroom__text">{{ block.settings.text | escape }}</p>
+              </div>
+              {%- if block.settings.link_label != blank -%}
+                <a href="{{ block.settings.link | default: '/pages/showroom?view=showroom' }}" class="ra-text-link">{{ block.settings.link_label | escape }}</a>
+              {%- endif -%}
             </div>
 
           {%- when 'description' -%}
@@ -185,16 +239,51 @@
       "label": "画像ギャラリーの配置",
       "options": [
         { "value": "thumbs-left", "label": "サムネイルを左に縦並び" },
-        { "value": "thumbs-bottom", "label": "サムネイルを下に横並び" }
+        { "value": "thumbs-bottom", "label": "サムネイルを下に横並び" },
+        { "value": "stacked", "label": "写真を大きく並べる（1枚目を大きく、2枚目以降は2列）" }
       ],
-      "default": "thumbs-left"
+      "default": "stacked"
     }
   ],
   "blocks": [
     { "type": "@app" },
     { "type": "vendor", "name": "ブランド名", "limit": 1 },
     { "type": "title", "name": "商品名", "limit": 1 },
-    { "type": "price", "name": "価格", "limit": 1 },
+    {
+      "type": "price",
+      "name": "価格",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "note", "label": "価格の横の注記", "default": "Duties and taxes calculated at checkout" }
+      ]
+    },
+    {
+      "type": "facts",
+      "name": "年代・コンディション・サイズ",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "年代は商品タグ（1980s-earlier・1990s・2000s・2010s・2020s）、コンディションとサイズはメタフィールドから自動で表示します。" }
+      ]
+    },
+    {
+      "type": "one_of_one",
+      "name": "一点もののお知らせ",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "text", "label": "文章", "default": "One of one. Once it is gone, it is gone." }
+      ]
+    },
+    {
+      "type": "showroom",
+      "name": "ショールームの案内",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "In Tokyo?" },
+        { "type": "text", "id": "text", "label": "文章", "default": "Try it on at our Ueno showroom, by appointment." },
+        { "type": "text", "id": "link_label", "label": "リンクのラベル", "default": "Request a visit" },
+        { "type": "url", "id": "link", "label": "リンク（空欄なら予約ページ）" }
+      ]
+    },
     {
       "type": "buy_buttons",
       "name": "購入ボタン",
