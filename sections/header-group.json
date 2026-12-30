@@ -7,15 +7,15 @@
       "settings": {
         "text": "Shipping worldwide from Japan",
         "link": "",
-        "background": "#F1F1EE",
-        "text_color": "#555555"
+        "background": "#2A2622",
+        "text_color": "#F7F3EC"
       }
     },
     "header": {
       "type": "header",
       "settings": {
-        "layout": "centered",
-        "logo_width": 280,
+        "layout": "split",
+        "logo_width": 200,
         "menu": "main-menu",
         "utility_style": "text",
         "show_localization": true,

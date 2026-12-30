@@ -1,7 +1,10 @@
 <section class="section main-collection">
   <div class="page-width">
     <header class="collection-header">
-      <h1 class="page-title">{{ collection.title | escape }}</h1>
+      <div class="collection-header__main">
+        {%- if section.settings.eyebrow != blank -%}<p class="ra-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h1 class="collection-header__title">{{ collection.title | escape }}</h1>
+      </div>
       {%- if section.settings.show_description and collection.description != blank -%}
         <div class="collection-header__description rte">{{ collection.description }}</div>
       {%- endif -%}
@@ -98,6 +101,7 @@
   "name": "コレクション",
   "class": "section-main-collection",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "The Archive" },
     { "type": "checkbox", "id": "show_description", "label": "コレクションの説明を表示", "default": true },
     {
       "type": "range",
