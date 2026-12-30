@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -17,6 +26,10 @@
             "note": "Import duties and taxes not included"
           }
         },
+        "facts": {
+          "type": "facts",
+          "settings": {}
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -24,69 +37,72 @@
             "show_dynamic_checkout": false
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
-        },
-        "shipping": {
-          "type": "collapsible",
-          "settings": {
-            "heading": "Shipping & Duties",
-            "content": "<p>Orders ship from Japan within 3–5 business days.</p><p>Import duties, taxes and customs fees are not included in the price or shipping cost. They are set by the destination country and are paid by the recipient on delivery.</p>"
-          }
-        },
-        "returns": {
-          "type": "collapsible",
-          "settings": {
-            "heading": "Returns & Exchanges",
-            "content": "<p>Please contact us within 7 days of delivery.</p>"
-          }
-        },
-        "share": {
-          "type": "share",
-          "settings": {}
-        },
         "question": {
           "type": "question",
           "settings": {
-            "label": "Ask about this piece"
+            "label": "Ask about this piece",
+            "page": ""
           }
         },
-        "hold": {
-          "type": "collapsible",
+        "one_of_one": {
+          "type": "one_of_one",
           "settings": {
-            "heading": "Holds & Payment",
-            "content": "<p>For holds or payment options, please feel free to contact us.</p>"
+            "text": "One of one. Once it is gone, it is gone."
           }
         },
         "specs": {
           "type": "specs",
           "settings": {
-            "heading": "Details"
+            "heading": "Details",
+            "rank_s": "Unworn or nearly new",
+            "rank_a": "Excellent, with no noticeable flaws",
+            "rank_ab": "Very good, with light signs of wear",
+            "rank_b": "Good, with visible wear or minor flaws",
+            "rank_c": "Fair, with noticeable flaws or damage"
           }
         },
         "measurements": {
           "type": "measurements",
           "settings": {
             "heading": "Measurements",
-            "note": "Measured flat. Please allow for slight variations."
+            "note": "Measured flat. Please allow for slight variations.",
+            "unit_display": "both"
           }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
         },
         "authenticity": {
           "type": "collapsible",
           "settings": {
             "heading": "Authenticity & Condition",
-            "content": "<p>Every piece is authenticated by our specialists before it is listed.</p><p>As these are vintage pieces, they may show minor signs of wear not mentioned in the description. Please review the photos along with the condition notes.</p>"
+            "content": "<p>Every piece is authenticated by our specialists before it is listed.</p><p>As these are vintage pieces, they may show minor signs of wear not mentioned in the description. Please review the photos along with the condition notes.</p>",
+            "page": ""
           }
         },
-        "facts": {
-          "type": "facts",
-          "settings": {}
-        },
-        "one_of_one": {
-          "type": "one_of_one",
+        "shipping": {
+          "type": "collapsible",
           "settings": {
-            "text": "One of one. Once it is gone, it is gone."
+            "heading": "Shipping & Duties",
+            "content": "<p>Orders ship from Japan within 2–3 days of your order.</p><p>Import duties, taxes and customs fees are not included in the price or shipping cost. They are set by the destination country and are paid by the recipient on delivery.</p>",
+            "page": ""
+          }
+        },
+        "hold": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Holds & Payment",
+            "content": "<p>For holds or payment options, please feel free to contact us.</p>",
+            "page": ""
+          }
+        },
+        "returns": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Returns & Exchanges",
+            "content": "<p>Due to the nature of our items, we do not accept returns or exchanges for customer reasons, such as the item differing from what you imagined, sizing, or any condition described on the product page. If you receive the wrong item, or an item with a serious defect not described on the product page, please contact us within 7 days of delivery.</p>",
+            "page": ""
           }
         },
         "showroom": {
@@ -97,6 +113,10 @@
             "link_label": "Request a visit",
             "link": "/pages/showroom?view=showroom"
           }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
         }
       },
       "block_order": [
@@ -121,16 +141,16 @@
         "gallery_layout": "stacked"
       }
     },
+    "vendor": {
+      "type": "vendor-products",
+      "settings": {
+        "products_to_show": 4
+      }
+    },
     "recommendations": {
       "type": "product-recommendations",
       "settings": {
         "heading": "You may also like",
-        "products_to_show": 4
-      }
-    },
-    "vendor": {
-      "type": "vendor-products",
-      "settings": {
         "products_to_show": 4
       }
     }
