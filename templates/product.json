@@ -85,7 +85,7 @@
           "type": "collapsible",
           "settings": {
             "heading": "Shipping & Duties",
-            "content": "<p>Orders ship from Japan within 2–3 days of your order.</p><p>Import duties, taxes and customs fees are not included in the price or shipping cost. They are set by the destination country and are paid by the recipient on delivery.</p>",
+            "content": "<p>Orders ship from Japan within 2–3 business days (excluding weekends, Japanese public holidays and the New Year period).</p><p>Import duties, taxes and customs fees are not included in the price or shipping cost. They are set by the destination country and are paid by the recipient on delivery.</p>",
             "page": ""
           }
         },
