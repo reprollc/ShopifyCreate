@@ -14,7 +14,7 @@
         "price": {
           "type": "price",
           "settings": {
-            "note": "Duties and taxes calculated at checkout"
+            "note": "Import duties and taxes not included"
           }
         },
         "buy_buttons": {
@@ -32,7 +32,7 @@
           "type": "collapsible",
           "settings": {
             "heading": "Shipping & Duties",
-            "content": "<p>Orders ship from Japan within 3–5 business days.</p>"
+            "content": "<p>Orders ship from Japan within 3–5 business days.</p><p>Import duties, taxes and customs fees are not included in the price or shipping cost. They are set by the destination country and are paid by the recipient on delivery.</p>"
           }
         },
         "returns": {
