@@ -73,7 +73,7 @@
           {%- when 'price' -%}
             <div class="main-product__price" data-product-price {{ block.shopify_attributes }}>
               {% render 'price', product: product, variant: current_variant %}
-              {%- if block.settings.note != blank -%}<span class="main-product__price-note">{{ block.settings.note | escape }}</span>{%- endif -%}
+              {%- if block.settings.note != blank and current_variant.available -%}<span class="main-product__price-note">{{ block.settings.note | escape }}</span>{%- endif -%}
             </div>
 
           {%- when 'facts' -%}
