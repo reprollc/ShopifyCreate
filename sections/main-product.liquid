@@ -224,9 +224,11 @@
   </script>
 </section>
 
+{%- if product.available -%}
 <script type="application/ld+json">
   {{ product | structured_data }}
 </script>
+{%- endif -%}
 
 {% schema %}
 {
